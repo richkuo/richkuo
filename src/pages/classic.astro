@@ -1,7 +1,7 @@
 ---
 import profilePic from '../assets/profile.jpg';
 import { getSite } from '../utils/consts';
-import { ICONS, socials, newItems, currentProjects, friendProjects, videos, resources, llmBakeOffs } from '../data/home';
+import { ICONS, socials, newItems, affiliates, AFFILIATE_SOURCE_SCRIPT, currentProjects, friendProjects, videos, resources, llmBakeOffs } from '../data/home';
 import GlassFilter from '../components/GlassFilter.astro';
 
 const site = await getSite();
@@ -455,6 +455,21 @@ const graphJsonLd = {
       Work with me
     </a>
   </div>
+
+  <!-- AFFILIATES -->
+  <h2 id="affiliates" class="eyebrow reveal-text"><a class="section-anchor" href="#affiliates" aria-label="Link to Affiliates"><span>Affiliates</span></a></h2>
+  <div id="affiliateList" class="card-list">
+    {affiliates.map((p) => (
+      <a class="card" href={p.link} data-source-links={JSON.stringify(p.sourceLinks)} target="_blank" rel="noopener noreferrer sponsored">
+        <div class="card-body">
+          <div class="card-title"><Fragment set:html={ICONS[p.icon]} /><span>{p.title}</span></div>
+          <p class="card-link" data-source-text>{p.link}</p>
+          {p.desc && <p class="card-desc">{p.desc}</p>}
+        </div>
+      </a>
+    ))}
+  </div>
+  <script is:inline set:html={AFFILIATE_SOURCE_SCRIPT} />
 
   <!-- NEW -->
   <h2 id="new" class="eyebrow reveal-text"><a class="section-anchor" href="#new" aria-label="Link to New"><span>New</span></a></h2>

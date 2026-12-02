@@ -37,6 +37,33 @@ export type Card = { title: string; icon: string; desc?: string; link?: string; 
 const localLlmVideo: Card = { title: 'Local LLM Mobile App: Step by Step Run a Large Language Model on Your Phone', icon: 'youtube', link: 'https://www.youtube.com/watch?v=iLUhY4uU9hk', vid: 'iLUhY4uU9hk', badge: 'NEW', desc: 'The only tutorial online that walks through building a local LLM mobile app from start to finish, step by step, so a large language model runs on your phone.' };
 const tanstackVideo: Card = { title: 'TanStack Start Just Hit 1.0… Here\'s What Changes vs Next.js', icon: 'youtube', link: 'https://www.youtube.com/watch?v=OJ2WWVjrW6o', vid: 'OJ2WWVjrW6o', badge: 'NEW', desc: 'YouTube video on the TanStack Start 1.0 release and what changes compared to Next.js.' };
 export const newItems: Card[] = [tanstackVideo, localLlmVideo];
+export type AffiliateCard = Card & { sourceLinks: Record<string, string> };
+const inworldLinks = {
+	ig: 'https://inworld.1stcollab.com/richkuo7_ig',
+	tt: 'https://inworld.1stcollab.com/rich_kuo1_tt',
+	yt: 'https://inworld.1stcollab.com/richkuo7_yts',
+};
+export const affiliates: AffiliateCard[] = [
+	{ title: 'Inworld AI', icon: 'link', link: inworldLinks.tt, sourceLinks: inworldLinks },
+];
+export const AFFILIATE_SOURCE_SCRIPT = `(() => {
+	const alias = { ig: 'ig', instagram: 'ig', insta: 'ig', tt: 'tt', tiktok: 'tt', yt: 'yt', youtube: 'yt' };
+	const raw = (new URLSearchParams(location.search).get('source') || '').trim().toLowerCase();
+	let source = alias[raw];
+	try {
+		if (source) sessionStorage.setItem('rk-source', source);
+		else source = alias[sessionStorage.getItem('rk-source') || ''];
+	} catch (e) {}
+	if (!source) return;
+	document.querySelectorAll('[data-source-links]').forEach((el) => {
+		let links;
+		try { links = JSON.parse(el.getAttribute('data-source-links') || '{}'); } catch (e) { return; }
+		const url = links[source];
+		if (!url) return;
+		el.setAttribute('href', url);
+		el.querySelectorAll('[data-source-text]').forEach((t) => { t.textContent = t.getAttribute('data-source-text') === 'pretty' ? url.replace(/^https?:\\/\\/(www\\.)?/, '').replace(/\\/$/, '') : url; });
+	});
+})();`;
 export const currentProjects: Card[] = [
 	{ title: 'SceneCut AI', icon: 'video', link: 'https://www.scenecutai.com', desc: 'The best content creation app — no edits, easy reshoots, scripting, voice overs, sound effects, advanced AI video generation, and more.' },
 	{ title: 'go-trader', icon: 'chart', link: 'https://github.com/richkuo/go-trader', desc: 'An OpenClaw trading bot for Discord that enables custom trading platforms and algorithms.' },
