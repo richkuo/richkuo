@@ -594,6 +594,21 @@ const tone = (i: number) => {
     </div>
   </section>
 
+  <section class="res" id="affiliates" aria-labelledby="affTitle">
+    <div class="res-head">
+      <h2 class="display" id="affTitle">Affiliates</h2>
+      <span class="wide res-count">{pad(affiliates.length)} partner{affiliates.length === 1 ? '' : 's'}</span>
+    </div>
+    {affiliates.map((a, i) => (
+      <a class="res-row" style={tone(i)} href={a.link} data-source-links={JSON.stringify(a.sourceLinks)} target="_blank" rel="noopener noreferrer sponsored">
+        <span class="res-num">{pad(i + 1)}</span>
+        <h3 class="wide">{a.title}</h3>
+        <p data-source-text="pretty">{prettyUrl(a.link)}</p>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M8 7h9v9" /></svg>
+      </a>
+    ))}
+  </section>
+
   <section class="building" id="building" aria-labelledby="buildingTitle">
     <div class="building-head">
       <h2 class="display" id="buildingTitle">What<br />I'm<br />building</h2>
@@ -657,20 +672,6 @@ const tone = (i: number) => {
     })}
   </section>
 
-  <section class="res" id="affiliates" aria-labelledby="affTitle">
-    <div class="res-head">
-      <h2 class="display" id="affTitle">Affiliates</h2>
-      <span class="wide res-count">{pad(affiliates.length)} partner{affiliates.length === 1 ? '' : 's'}</span>
-    </div>
-    {affiliates.map((a, i) => (
-      <a class="res-row" style={tone(i)} href={a.link} data-source-links={JSON.stringify(a.sourceLinks)} target="_blank" rel="noopener noreferrer sponsored">
-        <span class="res-num">{pad(i + 1)}</span>
-        <h3 class="wide">{a.title}</h3>
-        <p data-source-text="pretty">{prettyUrl(a.link)}</p>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M8 7h9v9" /></svg>
-      </a>
-    ))}
-  </section>
 </main>
 <script is:inline set:html={AFFILIATE_SOURCE_SCRIPT} />
 
@@ -994,7 +995,9 @@ const tone = (i: number) => {
     });
   });
 
-  gsap.from('.res-row', { y: 40, opacity: 0, stagger: 0.08, duration: 1, ease: 'expo.out', scrollTrigger: { trigger: '.res', start: 'top 75%' } });
+  document.querySelectorAll('.res').forEach((sec) => {
+    gsap.from(sec.querySelectorAll('.res-row'), { y: 40, opacity: 0, stagger: 0.08, duration: 1, ease: 'expo.out', scrollTrigger: { trigger: sec, start: 'top 75%' } });
+  });
 
   const inners = gsap.utils.toArray('.marquee-inner');
   let mx = 0;
