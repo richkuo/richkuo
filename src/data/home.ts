@@ -48,8 +48,8 @@ const convictionLinks = {
 	tt: 'https://conviction.1stcollab.com/rich_kuo1_tt',
 };
 export const affiliates: AffiliateCard[] = [
-	{ title: 'Inworld AI', icon: 'link', link: inworldLinks.tt, sourceLinks: inworldLinks },
 	{ title: 'Conviction', icon: 'link', link: convictionLinks.tt, sourceLinks: convictionLinks },
+	{ title: 'Inworld AI', icon: 'link', link: inworldLinks.tt, sourceLinks: inworldLinks },
 ];
 export const AFFILIATE_SOURCE_SCRIPT = `(() => {
 	const alias = { ig: 'ig', instagram: 'ig', insta: 'ig', tt: 'tt', tiktok: 'tt', yt: 'yt', youtube: 'yt' };
