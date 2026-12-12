@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex" />
+<title>Liquid Reveal Demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;700&family=Unbounded:wght@600;800&display=swap" rel="stylesheet" />
+<style>
+/*
+VOICE: the richkuo.com hero, stripped to one screen.
+IDEA: a dark poster with a second, brighter poster under it.
+PICTURE: the giant name; the cursor melts a liquid hole to the layer below.
+COLOUR and TYPE: site tokens; black, off-white, amber (forest in light). Anton, Unbounded, Inter.
+LAYOUT: full-bleed hero, name bottom-left, role under it, small nav and caption.
+*/
+:root{
+  color-scheme:light dark;
+  --bg:light-dark(#efefef,#050505);
+  --fg:light-dark(#0a0a0a,#efefef);
+  --muted:light-dark(#5f5f5f,#9a9a9a);
+  --accent:light-dark(#16a34a,#fbbf24);
+  --accent-ink:light-dark(#ffffff,#1a1203);
+  --display:"Anton","Impact",sans-serif;
+  --wide:"Unbounded","Arial Black",sans-serif;
+  --body:"Inter",ui-sans-serif,system-ui,sans-serif;
+}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--fg);overflow:hidden}
+body{font:16px/1.5 var(--body);-webkit-font-smoothing:antialiased}
+.hero{position:fixed;inset:0;cursor:none;touch-action:pan-y}
+.hero svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.bg{fill:var(--bg)}
+.fg{fill:var(--fg)}
+.mut{fill:var(--muted)}
+.acc{fill:var(--accent)}
+.ink{fill:var(--accent-ink)}
+.name{font-family:var(--display);text-transform:uppercase}
+.role{font-family:var(--wide);font-weight:800;text-transform:uppercase}
+.nav{position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:18px clamp(16px,4vw,64px);pointer-events:none;z-index:2}
+.badge{font-family:var(--display);font-size:30px;line-height:1;color:var(--accent)}
+.nav span:last-child{font-weight:700;font-size:13px;color:var(--muted)}
+.cap{position:fixed;right:clamp(16px,4vw,64px);top:64px;max-width:240px;text-align:right;font-size:13px;color:var(--muted);pointer-events:none;z-index:2}
+#ring{position:fixed;left:0;top:0;width:18px;height:18px;margin:-9px 0 0 -9px;border:1.5px solid var(--accent);border-radius:50%;pointer-events:none;z-index:3;opacity:0;transition:opacity .3s}
+@media (hover:none){#ring{display:none}}
+</style>
+</head>
+<body>
+<header class="nav"><span class="badge">RK</span><span>Demo</span></header>
+<p class="cap">Move the cursor over the name. Click for a splash. On touch, it drifts by itself.</p>
+<div class="hero" id="hero" aria-label="Rich Kuo, Product Engineer">
+  <svg id="s" aria-hidden="true">
+    <defs>
+      <filter id="goo" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+        <feTurbulence id="turb" type="fractalNoise" baseFrequency="0.011" numOctaves="2" seed="4" result="n" />
+        <feDisplacementMap in="SourceGraphic" in2="n" scale="46" xChannelSelector="R" yChannelSelector="G" result="d" />
+        <feGaussianBlur in="d" stdDeviation="14" result="b" />
+        <feColorMatrix in="b" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 30 -13" />
+      </filter>
+      <mask id="m" maskUnits="userSpaceOnUse">
+        <g filter="url(#goo)" id="blobs"></g>
+      </mask>
+    </defs>
+    <g id="base">
+      <rect class="bg" id="bgr" />
+      <text class="name fg" id="n1">Rich</text>
+      <text class="name fg" id="n2">Kuo</text>
+      <text class="role mut" id="r1">Product Engineer</text>
+    </g>
+    <g id="reveal" mask="url(#m)">
+      <rect class="acc" id="acr" />
+      <text class="name ink" id="v1">Rich</text>
+      <text class="name ink" id="v2">Kuo</text>
+      <text class="role ink" id="r2">AI video, trading bots, agents</text>
+    </g>
+  </svg>
+</div>
+<div id="ring"></div>
+<script>
+{
+  const NS = "http://www.w3.org/2000/svg";
+  const s = document.getElementById("s");
+  const hero = document.getElementById("hero");
+  const blobs = document.getElementById("blobs");
+  const ring = document.getElementById("ring");
+  const turb = document.getElementById("turb");
+  const goo = document.getElementById("goo");
+  const mask = document.getElementById("m");
+  const $ = (id) => document.getElementById(id);
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  const N = 16;
+  const pts = Array.from({ length: N }, () => ({ x: innerWidth / 2, y: innerHeight / 2 }));
+  const circles = pts.map(() => {
+    const c = document.createElementNS(NS, "circle");
+    c.setAttribute("fill", "#fff");
+    blobs.appendChild(c);
+    return c;
+  });
+
+  let W = 0, H = 0, R = 100;
+  const target = { x: innerWidth / 2, y: innerHeight / 2 };
+  let lastMove = -1e9, inside = false, size = 0, splash = 0, speed = 0;
+
+  const layout = () => {
+    W = innerWidth; H = innerHeight;
+    s.setAttribute("viewBox", `0 0 ${W} ${H}`);
+    for (const el of [goo, mask]) { el.setAttribute("x", 0); el.setAttribute("y", 0); el.setAttribute("width", W); el.setAttribute("height", H); }
+    for (const id of ["bgr", "acr"]) { const r = $(id); r.setAttribute("width", W); r.setAttribute("height", H); }
+    const g = Math.max(16, Math.min(64, W * 0.04));
+    const fs = Math.min(W * 0.36, H * 0.4);
+    const rs = Math.max(13, Math.min(W * 0.028, 30));
+    const roleY = H - g - 8;
+    const y2 = roleY - rs * 1.6;
+    const y1 = y2 - fs * 0.93;
+    for (const [a, b, y] of [["n1", "v1", y1], ["n2", "v2", y2]]) {
+      for (const id of [a, b]) { const t = $(id); t.setAttribute("x", g - fs * 0.02); t.setAttribute("y", y); t.setAttribute("font-size", fs); }
+    }
+    for (const id of ["r1", "r2"]) { const t = $(id); t.setAttribute("x", g); t.setAttribute("y", roleY); t.setAttribute("font-size", rs); }
+    const r2 = $("r2");
+    r2.removeAttribute("textLength");
+    if (r2.getComputedTextLength() > W - g * 2) { r2.setAttribute("textLength", W - g * 2); r2.setAttribute("lengthAdjust", "spacingAndGlyphs"); }
+    R = Math.max(70, Math.min(150, Math.min(W, H) * 0.15));
+  };
+
+  const ro = new ResizeObserver(layout);
+  ro.observe(document.documentElement);
+  if (document.fonts) document.fonts.ready.then(layout);
+
+  hero.addEventListener("pointermove", (e) => {
+    target.x = e.clientX; target.y = e.clientY;
+    lastMove = performance.now(); inside = true;
+    ring.style.transform = `translate(${e.clientX}px,${e.clientY}px)`;
+    ring.style.opacity = 1;
+  });
+  hero.addEventListener("pointerleave", () => { inside = false; ring.style.opacity = 0; });
+  hero.addEventListener("pointerdown", (e) => {
+    target.x = e.clientX; target.y = e.clientY;
+    lastMove = performance.now(); splash = 1;
+  });
+
+  const tick = (now) => {
+    const t = now / 1000;
+    const idle = now - lastMove > 2500;
+    if (idle && !reduce) {
+      target.x = W * (0.5 + 0.32 * Math.sin(t * 0.7));
+      target.y = H * (0.55 + 0.22 * Math.sin(t * 1.1 + 1));
+    }
+    const want = inside || (idle && !reduce) || splash > 0.01 ? 1 : 0;
+    size += (want - size) * 0.08;
+    splash *= 0.94;
+
+    const h = pts[0];
+    const px = h.x, py = h.y;
+    h.x += (target.x - h.x) * 0.2;
+    h.y += (target.y - h.y) * 0.2;
+    speed += (Math.hypot(h.x - px, h.y - py) - speed) * 0.15;
+    for (let i = 1; i < N; i++) {
+      pts[i].x += (pts[i - 1].x - pts[i].x) * 0.42;
+      pts[i].y += (pts[i - 1].y - pts[i].y) * 0.42;
+    }
+    const boost = 1 + Math.min(speed / 50, 0.5) + splash * 1.6;
+    for (let i = 0; i < N; i++) {
+      const k = 1 - i / N;
+      const r = (R * Math.pow(k, 0.9) * boost + 6) * size;
+      circles[i].setAttribute("cx", pts[i].x.toFixed(1));
+      circles[i].setAttribute("cy", pts[i].y.toFixed(1));
+      circles[i].setAttribute("r", Math.max(0, r).toFixed(1));
+    }
+    if (!reduce) {
+      const f = 0.011 + 0.0025 * Math.sin(t * 1.3);
+      turb.setAttribute("baseFrequency", `${f.toFixed(4)} ${(f * 1.2).toFixed(4)}`);
+    }
+    requestAnimationFrame(tick);
+  };
+  layout();
+  requestAnimationFrame(tick);
+}
+</script>
+</body>
+</html>
