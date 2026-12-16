@@ -463,7 +463,6 @@ const graphJsonLd = {
       <a class="card" href={p.link} data-source-links={JSON.stringify(p.sourceLinks)} target="_blank" rel="noopener noreferrer sponsored">
         <div class="card-body">
           <div class="card-title"><Fragment set:html={ICONS[p.icon]} /><span>{p.title}</span></div>
-          <p class="card-link" data-source-text>{p.link}</p>
           {p.desc && <p class="card-desc">{p.desc}</p>}
         </div>
       </a>
