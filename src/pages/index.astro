@@ -87,6 +87,7 @@ const tone = (i: number) => {
     var dark = pref === 'dark' || pref === 'light' ? pref === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
     document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
     document.documentElement.setAttribute('data-theme-pref', pref === 'dark' || pref === 'light' ? pref : 'system');
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('merge-pending');
   })();
 </script>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -276,6 +277,7 @@ const tone = (i: number) => {
     letter-spacing: -.01em; text-transform: uppercase; transition: color .4s ease;
   }
   .nav.on-alt .badge { color: var(--accent2-text); }
+  html.merge-pending:not(.live) .badge { opacity: 0; visibility: hidden; }
   .menu-btn {
     display: none; position: relative; width: 44px; height: 44px; margin-left: -10px; padding: 0;
     border: 0; background: transparent; color: inherit; cursor: pointer;
@@ -598,7 +600,7 @@ const tone = (i: number) => {
 
   <section class="res" id="affiliates" aria-labelledby="affTitle">
     <div class="res-head">
-      <h2 class="display" id="affTitle">Affiliates</h2>
+      <h2 class="display" id="affTitle">Partners</h2>
     </div>
     {affiliates.map((a, i) => (
       <a class="res-row res-row-brand" style={tone(i + 2)} href={a.link} data-source-links={JSON.stringify(a.sourceLinks)} target="_blank" rel="noopener noreferrer sponsored">
@@ -890,7 +892,7 @@ const tone = (i: number) => {
   darkMq.addEventListener('change', () => { if (readPref() === 'system') applyTheme('system'); });
   applyTheme(readPref());
 
-  if (typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined') return;
+  if (typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined') { document.documentElement.classList.remove('merge-pending'); return; }
   gsap.registerPlugin(ScrollTrigger);
 
   ScrollTrigger.create({
@@ -900,7 +902,7 @@ const tone = (i: number) => {
   });
   gsap.to('#progress', { scaleX: 1, ease: 'none', scrollTrigger: { start: 0, end: 'max', scrub: true } });
 
-  if (reduce) return;
+  if (reduce) { document.documentElement.classList.remove('merge-pending'); return; }
 
   document.documentElement.classList.add('live');
 
