@@ -47,7 +47,13 @@ const convictionLinks = {
 	ig: 'https://conviction.1stcollab.com/richkuo7_ig',
 	tt: 'https://conviction.1stcollab.com/rich_kuo1_tt',
 };
+const bluehostLinks = {
+	ig: 'https://www.bluehost.com/agent-hosting?utm_source=CreatorCo&utm_medium=influencer&utm_campaign=Rich_Kuo&channelid=P99C46097236S639N0B1A151D0E0000V101',
+	tt: 'https://www.bluehost.com/agent-hosting?utm_source=CreatorCo&utm_medium=influencer&utm_campaign=Rich_Kuo&channelid=P99C46097236S639N0B1A151D0E0000V101',
+	yt: 'https://www.bluehost.com/agent-hosting?utm_source=CreatorCo&utm_medium=influencer&utm_campaign=Rich_Kuo&channelid=P99C46097236S639N0B1A151D0E0000V101',
+};
 export const affiliates: AffiliateCard[] = [
+	{ title: 'Bluehost', icon: 'link', link: bluehostLinks.tt, sourceLinks: bluehostLinks },
 	{ title: 'Conviction', icon: 'link', link: convictionLinks.tt, sourceLinks: convictionLinks },
 	{ title: 'Inworld AI', icon: 'link', link: inworldLinks.tt, sourceLinks: inworldLinks },
 ];
