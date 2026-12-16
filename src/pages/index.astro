@@ -492,7 +492,9 @@ const tone = (i: number) => {
   .res-row p { color: var(--body); font-size: 15px; transition: color .3s; }
   .res-row svg { width: 28px; height: 28px; transition: transform .5s var(--ease-out-expo); }
   .res-row:hover svg { transform: rotate(45deg); }
+  .res-row.res-row-brand { grid-template-columns: 80px 1fr 40px; }
   @media (max-width: 800px) {
+    .res-row.res-row-brand { grid-template-columns: 48px 1fr 28px; }
     .res-row { grid-template-columns: 48px 1fr 28px; }
     .res-row p { grid-column: 2 / 3; }
     .res-row svg { grid-row: 1; grid-column: 3; }
@@ -600,10 +602,9 @@ const tone = (i: number) => {
       <span class="wide res-count">{pad(affiliates.length)} partner{affiliates.length === 1 ? '' : 's'}</span>
     </div>
     {affiliates.map((a, i) => (
-      <a class="res-row" style={tone(i)} href={a.link} data-source-links={JSON.stringify(a.sourceLinks)} target="_blank" rel="noopener noreferrer sponsored">
+      <a class="res-row res-row-brand" style={tone(i + 2)} href={a.link} data-source-links={JSON.stringify(a.sourceLinks)} target="_blank" rel="noopener noreferrer sponsored">
         <span class="res-num">{pad(i + 1)}</span>
         <h3 class="wide">{a.title}</h3>
-        <p data-source-text="pretty">{prettyUrl(a.link)}</p>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M8 7h9v9" /></svg>
       </a>
     ))}

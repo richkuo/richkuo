@@ -72,7 +72,6 @@ export const AFFILIATE_SOURCE_SCRIPT = `(() => {
 		const url = links[source];
 		if (!url) return;
 		el.setAttribute('href', url);
-		el.querySelectorAll('[data-source-text]').forEach((t) => { t.textContent = t.getAttribute('data-source-text') === 'pretty' ? url.replace(/^https?:\\/\\/(www\\.)?/, '').replace(/\\/$/, '') : url; });
 	});
 })();`;
 export const currentProjects: Card[] = [
