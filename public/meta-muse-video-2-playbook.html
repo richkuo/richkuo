@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Meta Muse Video 2 — Reference-Matching Edit Playbook | Rich Kuo</title>
+<meta name="description" content="Edit raw vertical talking-head footage with Meta Muse Video 2: reference-matching prompt template, 4 copy-ready prompts, stitching checklist, and quick fixes.">
+<meta property="og:title" content="Meta Muse Video 2 — Reference-Matching Edit Playbook">
+<meta property="og:description" content="Copy-ready prompts and a 5-minute workflow to edit talking-head reels with Muse Video 2.">
+<meta property="og:type" content="article">
+<meta name="theme-color" content="#eef1f5">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+:root{
+  --bg:#eef1f5;--paper:#ffffff;--ink:#0f1420;--muted:#4b5363;--line:#d9dee7;
+  --accent:#0a5cff;--accent-ink:#fff;--hl:#ffe680;--code-bg:#111725;--code-ink:#eef1f7;
+  --ok:#1f7a3a;--warn:#a33a12;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  --r:14px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+code{font-family:var(--mono);font-size:.88em;background:#e2e7f0;padding:.1em .35em;border-radius:5px;word-break:break-word}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px}
+header.hero{padding:44px 0 34px;border-bottom:1px solid var(--line)}
+.kicker{font:700 12px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:0 0 14px}
+h1{font:700 clamp(32px,8.5vw,52px)/1.05 var(--serif);letter-spacing:-.02em;margin:0 0 18px}
+h1 span{display:block;color:var(--muted);font-style:italic;font-weight:400;font-size:.72em;margin-top:8px}
+.lede{font-size:18.5px;color:#222a38;margin:0 0 22px}
+.lede strong{background:linear-gradient(transparent 60%,var(--hl) 60%)}
+.meta-note{font-size:13.5px;color:var(--muted);margin:16px 0 0}
+section{padding:42px 0 8px}
+h2{font:700 clamp(26px,6.4vw,34px)/1.15 var(--serif);letter-spacing:-.01em;margin:0 0 6px;display:flex;align-items:baseline;gap:12px}
+h2 .n{font:700 13px/1 var(--mono);color:var(--accent);border:1.5px solid var(--accent);border-radius:6px;padding:4px 6px;transform:translateY(-4px)}
+.sub{color:var(--muted);margin:0 0 22px}
+h3{font:700 19px/1.3 var(--sans);margin:0 0 6px}
+ol.steps{list-style:none;counter-reset:s;padding:0;margin:0}
+ol.steps>li{counter-increment:s;position:relative;padding:0 0 20px 50px;margin:0}
+ol.steps>li::before{content:counter(s);position:absolute;left:0;top:-2px;width:34px;height:34px;border-radius:50%;background:var(--ink);color:#fff;font:700 15px/34px var(--sans);text-align:center}
+ol.steps>li::after{content:"";position:absolute;left:16.5px;top:36px;bottom:4px;width:1.5px;background:var(--line)}
+ol.steps>li:last-child::after{display:none}
+ol.steps p{margin:4px 0 0}
+ul.tight{margin:8px 0 0;padding-left:20px}
+ul.tight li{margin:4px 0}
+.spec{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:24px 0 8px}
+.spec div{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.spec b{display:block;font:700 20px/1.2 var(--sans)}
+.spec small{color:var(--muted);font-size:13px;line-height:1.35;display:block;margin-top:3px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:20px;margin:0 0 16px;box-shadow:0 1px 0 rgba(0,0,0,.03)}
+.card .tag{display:inline-block;font:700 11px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.card p{margin:6px 0 12px}
+.callout{border:1.5px solid #b9cdfc;background:#eaf0ff;padding:14px 16px;border-radius:12px;margin:18px 0;font-size:16px}
+.callout.warn{border-color:#efbfa8;background:#fbece4}
+.callout b{display:block;margin-bottom:2px}
+.code{position:relative;margin:12px 0 4px;background:var(--code-bg);color:var(--code-ink);border-radius:12px}
+.code pre{margin:0;background:var(--code-bg);color:var(--code-ink);border-radius:12px;padding:46px 16px 16px;overflow-x:auto;font:14px/1.6 var(--mono);white-space:pre-wrap;word-break:break-word;tab-size:2}
+.code pre.nowrap{white-space:pre;word-break:normal}
+.code .label{position:absolute;top:12px;left:16px;font:700 11px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:#b7c0d2}
+.copy{position:absolute;top:8px;right:8px;font:700 13px/1 var(--sans);color:var(--code-bg);background:var(--code-ink);border:0;border-radius:8px;padding:9px 12px;min-height:34px;cursor:pointer}
+.copy:active{transform:scale(.97)}
+.copy.done{background:#7ee2a0}
+.code .tg{color:#ffd76a;font-weight:700}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
+.legend span{font:600 13px/1 var(--sans);background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:8px 11px}
+.legend code{background:none;padding:0;color:var(--accent);font-weight:700}
+ul.check{list-style:none;padding:0;margin:0}
+ul.check li{background:var(--paper);border:1px solid var(--line);border-radius:12px;margin:0 0 10px;padding:0}
+ul.check label{display:flex;gap:12px;padding:14px 16px;cursor:pointer;align-items:flex-start}
+ul.check input{flex:none;width:22px;height:22px;margin:2px 0 0;accent-color:var(--ink)}
+ul.check input:checked+span{color:var(--muted);text-decoration:line-through;text-decoration-color:#9aa3b5}
+ul.check span b{display:block}
+.progress{font:600 14px/1 var(--sans);color:var(--muted);margin:0 0 12px}
+.fixes{width:100%;border-collapse:separate;border-spacing:0;background:var(--paper);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;font-size:15.5px}
+.fixes th,.fixes td{padding:13px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+.fixes tr:last-child td{border-bottom:0}
+.fixes th{font:700 12px/1.2 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);background:#f0f3f8}
+.fixes td:first-child{font-weight:700;width:38%}
+@media (max-width:560px){
+  .fixes thead{display:none}
+  .fixes,.fixes tbody,.fixes tr,.fixes td{display:block;width:100%}
+  .fixes tr{border-bottom:1px solid var(--line);padding:12px 0}
+  .fixes tr:last-child{border-bottom:0}
+  .fixes td{border:0;padding:3px 16px}
+  .fixes td:first-child{width:100%;color:var(--warn)}
+  .fixes td:first-child::before{content:"Problem: ";color:var(--muted);font-weight:600}
+  .fixes td:last-child::before{content:"Fix: ";font-weight:700}
+}
+@media (min-width:620px){.spec{grid-template-columns:repeat(4,1fr)}}
+footer{padding:44px 0 60px;color:var(--muted);font-size:14px;border-top:1px solid var(--line);margin-top:40px}
+.toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translate(-50%,120%);background:var(--ink);color:#fff;font:600 14px/1 var(--sans);padding:12px 16px;border-radius:999px;opacity:0;transition:transform .2s,opacity .2s;pointer-events:none;z-index:60}
+.toast.show{transform:translate(-50%,0);opacity:1}
+</style>
+</head>
+<body>
+
+<main class="wrap">
+
+<header class="hero">
+  <p class="kicker">For everyone who commented META</p>
+  <h1>Meta Muse Video 2 — Reference-Matching Edit Playbook<span>Edit raw talking-head footage to match a reel you like.</span></h1>
+  <p class="lede">I'm Rich. I write software and make short-form videos. This is the exact workflow I use to make Muse Video 2 restyle my raw vertical footage so that it <strong>looks like a reference reel, with my voice untouched</strong>. Every tag, limit, and fix on this page comes from Meta's own prompting guide and docs. Open Muse, attach your clips, and paste a prompt from this page.</p>
+  <p class="meta-note">Sources checked December 2026. Muse Video 2 was announced December 16, 2026, so details can change. If a step fails, check Meta's Muse Video 2 prompting guide for updates.</p>
+</header>
+
+<section id="quick-start">
+  <h2><span class="n">01</span>Quick Start</h2>
+  <p class="sub">The 5-minute workflow, from raw clip to restyled cut.</p>
+
+  <ol class="steps">
+    <li><h3>Cut your raw footage into ~10-second chunks</h3>
+      <p>Meta calls about 10 seconds "the sweet spot for quality and prompt-following." Cut on a pause between sentences. Each chunk must be at least 4 seconds. This chunk becomes <code>@Video1</code>.</p></li>
+    <li><h3>Pick one viral reference reel</h3>
+      <p>Choose a reel whose pacing, framing, and color you want. Trim it to the 5 to 10 seconds that show the style best. This clip becomes <code>@Video2</code>.</p>
+      <p>All input video in one request is limited to <b>30 seconds total</b>. A 10 s raw chunk plus a 10 s reference uses 20 s.</p></li>
+    <li><h3>Export at 9:16, 720 x 1280, 24 fps</h3>
+      <ul class="tight">
+        <li>Muse Video 2 outputs 720p only. For vertical, that is <code>720x1280</code>.</li>
+        <li>Meta's input rules: MP4 or MOV, exactly a supported size, exactly 24 fps.</li>
+        <li>Phone clips: apply the rotation to the pixels. Do not send rotation metadata.</li>
+        <li>Scale to cover the nearest supported size, then center-crop. Encode once at the final size.</li>
+        <li>Audio must start on the first video frame, in stereo.</li>
+      </ul></li>
+    <li><h3>Attach in the right order: raw first, reference second</h3>
+      <p>Tags start at 1 in the order you attach each media type, and they are <b>case-sensitive</b>. Attach your raw clip first so it is <code>@Video1</code>. Then attach the reference so it is <code>@Video2</code>. Images and audio have their own numbers: the first image is <code>@Image1</code> and the first audio file is <code>@Audio1</code>.</p></li>
+    <li><h3>Paste a prompt, generate, check, repeat per chunk</h3>
+      <p>Use the template below. Keep one prompt for every chunk of the same video, so the look stays the same across cuts. Then stitch with the checklist below.</p></li>
+  </ol>
+
+  <div class="spec" aria-label="Key limits">
+    <div><b>4 to 30 s</b><small>Output clip length, with sound</small></div>
+    <div><b>720p</b><small>Only resolution. 9:16 = 720x1280</small></div>
+    <div><b>24 fps</b><small>Required input frame rate. Output is H.264 + AAC</small></div>
+    <div><b>5 videos</b><small>Max reference videos. Up to 20 images, 5 audio</small></div>
+  </div>
+  <p class="meta-note">Prep in one command (landscape example from Meta's docs; for vertical, use <code>scale=720:1280</code>):</p>
+  <div class="code"><span class="label">ffmpeg</span><button class="copy" type="button">Copy</button><pre class="nowrap">ffmpeg -i in.mov -vf "scale=720:1280,fps=24" out.mp4</pre></div>
+</section>
+
+<section id="prompts">
+  <h2><span class="n">02</span>Core Prompt Template</h2>
+  <p class="sub">The reference-matching base. Change the bracketed parts only.</p>
+
+  <div class="legend">
+    <span><code>@Video1</code> your raw clip</span>
+    <span><code>@Video2</code> reference reel</span>
+    <span><code>@Image1</code> keyframe / still</span>
+    <span><code>@Audio1</code> separate audio</span>
+  </div>
+
+  <div class="code"><span class="label">Template</span><button class="copy" type="button">Copy</button><pre>Restyle @Video1, do not continue it.
+Match the editing style of @Video2: its pacing, framing, camera moves, and color grade.
+The speaker from @Video1 stays the same person, in the same location, saying the same words, with natural lip sync.
+[Describe the target look in plain, positive words: for example, warm golden color grade, soft contrast, punch-in zooms on key phrases, tight vertical framing.]
+Keep @Video1's original audio unchanged.</pre></div>
+
+  <div class="callout"><b>Why it is written this way</b>
+  <ul class="tight">
+    <li><b>Line 1</b> is Meta's own fix for edits that continue the clip instead of restyling it.</li>
+    <li><b>Each tag says what it is for</b> ("the editing style of @Video2"). Only use tags for media you attached.</li>
+    <li><b>Positive words only.</b> Meta says that naming an unwanted thing can make it appear.</li>
+    <li><b>The audio line is alone on the last line</b>, using one of Meta's audio-copy templates.</li>
+  </ul></div>
+
+  <div class="callout warn"><b>Do not write "preserve 100%, ONLY change X"</b>
+  Meta lists stacked preservation wording as a cause of edits that return an unchanged copy. State the edit plainly. Also leave out production notes like "add a title card later", because the model renders them.</div>
+
+  <h2 style="margin-top:38px"><span class="n">03</span>4 Ready-to-Use Variations</h2>
+  <p class="sub">Each one follows the same rules. Copy, fill in the brackets, generate.</p>
+
+  <article class="card">
+    <span class="tag">Variation A</span>
+    <h3>Viral pacing + zooms + color grade transfer</h3>
+    <p>Attach: raw chunk (<code>@Video1</code>), reference reel (<code>@Video2</code>).</p>
+    <div class="code"><span class="label">Prompt</span><button class="copy" type="button">Copy</button><pre>Restyle @Video1, do not continue it.
+Use the pacing, camera moves, and color grade of @Video2.
+The speaker from @Video1 talks directly to camera in a tight vertical close-up. The camera punches in to a closer framing on each key phrase, then eases back out. Quick, energetic rhythm like @Video2.
+Color grade from @Video2: [for example, warm highlights, teal shadows, rich skin tones, gentle film contrast].
+The speaker, location, wardrobe, and spoken words stay the same as @Video1, with natural lip sync.
+Keep @Video1's original audio unchanged.</pre></div>
+  </article>
+
+  <article class="card">
+    <span class="tag">Variation B</span>
+    <h3>Clean restyle + lighting and B-roll upgrade, speaker and audio locked</h3>
+    <p>Attach: raw chunk (<code>@Video1</code>). Optional: a style reference (<code>@Video2</code>).</p>
+    <div class="code"><span class="label">Prompt</span><button class="copy" type="button">Copy</button><pre>Restyle @Video1, do not continue it.
+The speaker from @Video1 sits at a clean desk in a modern home studio. Soft key light from the left, warm rim light on the hair and shoulders, and a gently blurred background with warm practical lamps.
+[Optional B-roll beat: Halfway through, cut to a close-up of hands typing on a laptop, then cut back to the speaker.]
+Match the lighting mood of @Video2.
+The speaker keeps the same face, wardrobe, and spoken words as @Video1, with natural lip sync.
+Keep @Video1's original audio unchanged.</pre></div>
+    <p style="font-size:15px;color:var(--muted)">No style reference? Delete the "Match the lighting mood of @Video2" line. Never leave a tag for media you did not attach: the request fails.</p>
+  </article>
+
+  <article class="card">
+    <span class="tag">Variation C</span>
+    <h3>Readable on-screen text and captions</h3>
+    <p>Meta's lettering rules: quote every word exactly, say which surface the text is on, give reading order and line breaks, and keep it large enough to read at 720p.</p>
+    <div class="code"><span class="label">Prompt</span><button class="copy" type="button">Copy</button><pre>Restyle @Video1, do not continue it.
+The speaker from @Video1 talks to camera, unchanged.
+Large bold white caption text with a thin black outline sits in the lower third of the frame, centered, on two lines:
+Line 1: "[YOUR HOOK LINE]"
+Line 2: "[SECOND LINE]"
+The caption text stays sharp, unchanged, and readable for the whole clip. The upper half of the frame stays free of text.
+Keep @Video1's original audio unchanged.</pre></div>
+    <div class="callout"><b>If the words come out wrong</b>
+    Check every word in the result. If errors remain, use a reference image with verified lettering (prefix: "Use @Image1 for the sign's layout and existing lettering.") or add the captions in your editor. For long captions that change every second, an editor is the reliable route.</div>
+  </article>
+
+  <article class="card">
+    <span class="tag">Variation D</span>
+    <h3>Swap or upgrade a shot with a keyframe image</h3>
+    <p>Use this when a direct video edit makes the new person or object look pasted on. Attach: raw chunk (<code>@Video1</code>), one restyled frame (<code>@Image1</code>).</p>
+    <ol class="tight" style="margin:6px 0 10px;padding-left:20px">
+      <li>Export one frame from <code>@Video1</code>.</li>
+      <li>Edit that frame in an image model (for example Muse Image 2) so the new subject or set matches the footage's sharpness, light, and color.</li>
+      <li>Attach the edited frame as <code>@Image1</code> and run:</li>
+    </ol>
+    <div class="code"><span class="label">Prompt</span><button class="copy" type="button">Copy</button><pre>Restyle @Video1, do not continue it.
+Use @Image1 as the look of the shot: [the speaker from @Image1 in the new studio set / the new product on the desk from @Image1].
+Same camera framing and movement as @Video1. Lighting, sharpness, and color match @Image1 across the whole clip.
+The speaker keeps the same motion and spoken words as @Video1, with natural lip sync.
+Keep @Video1's original audio unchanged.</pre></div>
+    <p style="font-size:15px;color:var(--muted)">Name each subject at first mention with its tag, like "Maya from @Image1". Multi-angle character sheets hold identity better than one photo.</p>
+  </article>
+</section>
+
+<section id="checklist">
+  <h2><span class="n">04</span>Post-Production &amp; Stitching</h2>
+  <p class="sub">Tap each item as you go. Your progress saves on this device.</p>
+  <p class="progress" id="progress">0 of 8 done</p>
+  <ul class="check" id="checks">
+    <li><label><input type="checkbox" data-k="c1"><span><b>Same prompt for every chunk</b>Only change bracketed content details. The same style words and the same reference keep the look steady across cuts.</span></label></li>
+    <li><label><input type="checkbox" data-k="c2"><span><b>Same reference clip for every chunk</b>Attach the same <code>@Video2</code> in the same order each time.</span></label></li>
+    <li><label><input type="checkbox" data-k="c3"><span><b>Set duration to match the chunk</b>Output length is set in whole seconds, from 4 to 30 (default 10). Match it to the length of <code>@Video1</code> so the lip sync lines up.</span></label></li>
+    <li><label><input type="checkbox" data-k="c4"><span><b>Ask for "one continuous shot, no cuts" on long chunks</b>Meta notes that clips of about 20 seconds or more can add a jump cut.</span></label></li>
+    <li><label><input type="checkbox" data-k="c5"><span><b>Remux your original audio on top</b>Meta recommends putting the original audio back in post for the highest fidelity. Use uncompressed WAV (for example 48 kHz, 16- or 24-bit PCM).</span></label></li>
+    <li><label><input type="checkbox" data-k="c6"><span><b>Check every cut point side by side</b>Compare the last frame of one chunk with the first frame of the next for brightness and color. Regenerate the chunk that drifts.</span></label></li>
+    <li><label><input type="checkbox" data-k="c7"><span><b>Join chunks, then lay one continuous audio track</b>Join the video first. Then put the full original audio file over the whole edit, so there are no audio jumps at the cuts.</span></label></li>
+    <li><label><input type="checkbox" data-k="c8"><span><b>Download within 30 days</b>Meta keeps finished videos for 30 days after the job ends.</span></label></li>
+  </ul>
+
+  <div class="code"><span class="label">1. Join chunks (list.txt has one line per file: file 'chunk1.mp4')</span><button class="copy" type="button">Copy</button><pre class="nowrap">ffmpeg -f concat -safe 0 -i list.txt -c copy joined.mp4</pre></div>
+  <div class="code"><span class="label">2. Put the original audio back on top</span><button class="copy" type="button">Copy</button><pre class="nowrap">ffmpeg -i joined.mp4 -i original.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 320k -shortest final.mp4</pre></div>
+  <p class="meta-note">These are standard ffmpeg commands. Muse Video 2 outputs all clips as H.264 at 24 fps with AAC audio, so stream copy works for the join when all chunks use the same ratio.</p>
+</section>
+
+<section id="fixes">
+  <h2><span class="n">05</span>Common Mistakes &amp; Quick Fixes</h2>
+  <p class="sub">From the troubleshooting table and notes in Meta's prompting guide.</p>
+  <table class="fixes">
+    <thead><tr><th>Problem</th><th>Fix</th></tr></thead>
+    <tbody>
+      <tr><td>The edit continues the video instead of restyling it</td><td>Start with "Restyle @Video1, do not continue it."</td></tr>
+      <tr><td>The edit returns an unchanged copy</td><td>Remove "preserve 100%, only change X" wording and state the edit plainly. Then try describing the target scene.</td></tr>
+      <tr><td>Audio changed after a visual-only edit</td><td>Put an audio-copy line alone on the last line, or put the original audio back on the result in post.</td></tr>
+      <tr><td>Audio gets muffled or color drifts over a long chain</td><td>Use fewer, longer extensions.</td></tr>
+      <tr><td>A swapped-in person looks pasted on (sharper, or lit or colored differently)</td><td>Make the reference match the video first with an image model, then use it as <code>@Image1</code> (see Variation D).</td></tr>
+      <tr><td>Burned-in subtitles in the source</td><td>Remove them through the prompt. Do not blur them before upload: "Blur leaves visible patches."</td></tr>
+      <tr><td>A jump cut appears in a 20-second-plus clip</td><td>Ask for "one continuous shot, no cuts", or split into ~10-second chunks.</td></tr>
+      <tr><td>Your note like "add a title card later" shows up on screen</td><td>Describe only what is seen and heard. Leave production notes out.</td></tr>
+      <tr><td>The request fails before it starts</td><td>A tag names media you did not attach (for example <code>@Video3</code> with two videos), or the input video breaks a size, fps, or rotation rule.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Made by Rich Kuo. For more AI video and coding workflows, follow @richkuo7 on Instagram, @rich_kuo1 on TikTok, and @richkuo7 on YouTube.</p>
+    <p>Not affiliated with Meta. Muse and Muse Video 2 are Meta products. Limits and behavior are from Meta's docs as of December 2026.</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite">Copied!</div>
+
+<script>
+(function(){
+  var toast=document.getElementById('toast'),tt;
+  function flash(btn){
+    btn.textContent='Copied!';btn.classList.add('done');
+    toast.classList.add('show');clearTimeout(tt);
+    tt=setTimeout(function(){toast.classList.remove('show')},1400);
+    setTimeout(function(){btn.textContent='Copy';btn.classList.remove('done')},1600);
+  }
+  function fallback(text){
+    var ta=document.createElement('textarea');
+    ta.value=text;ta.setAttribute('readonly','');
+    ta.style.position='fixed';ta.style.top='-1000px';ta.style.opacity='0';
+    document.body.appendChild(ta);ta.select();ta.setSelectionRange(0,text.length);
+    var ok=false;try{ok=document.execCommand('copy')}catch(e){}
+    document.body.removeChild(ta);return ok;
+  }
+  document.querySelectorAll('.copy').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var text=btn.parentNode.querySelector('pre').innerText.replace(/\u00a0/g,' ');
+      if(navigator.clipboard&&window.isSecureContext){
+        navigator.clipboard.writeText(text).then(function(){flash(btn)},function(){if(fallback(text))flash(btn)});
+      }else if(fallback(text)){flash(btn)}
+    });
+  });
+
+  document.querySelectorAll('.code pre').forEach(function(pre){
+    pre.innerHTML=pre.innerHTML.replace(/@(Video|Image|Audio)\d+/g,'<span class="tg">$&</span>');
+  });
+
+  var boxes=document.querySelectorAll('#checks input'),prog=document.getElementById('progress');
+  function update(){
+    var n=0;boxes.forEach(function(b){if(b.checked)n++});
+    prog.textContent=n+' of '+boxes.length+' done';
+  }
+  boxes.forEach(function(b){
+    try{b.checked=localStorage.getItem('muse2-'+b.dataset.k)==='1'}catch(e){}
+    b.addEventListener('change',function(){
+      try{localStorage.setItem('muse2-'+b.dataset.k,b.checked?'1':'0')}catch(e){}
+      update();
+    });
+  });
+  update();
+
+})();
+</script>
+</body>
+</html>
