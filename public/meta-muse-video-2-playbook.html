@@ -18,33 +18,20 @@
   --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
   --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;
   --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
-  --r:14px;--nav-h:52px;
+  --r:14px;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:calc(var(--nav-h) + 12px);-webkit-text-size-adjust:100%}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
-a{color:var(--accent);text-underline-offset:3px}
 code{font-family:var(--mono);font-size:.88em;background:#e2e7f0;padding:.1em .35em;border-radius:5px;word-break:break-word}
 .wrap{max-width:760px;margin:0 auto;padding:0 20px}
-nav.jump{position:sticky;top:0;z-index:50;background:rgba(238,241,245,.92);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line)}
-nav.jump .wrap{display:flex;gap:6px;align-items:center;height:var(--nav-h);overflow-x:auto;scrollbar-width:none;padding-right:20px}
-nav.jump .wrap::-webkit-scrollbar{display:none}
-nav.jump a{flex:none;font:600 14px/1 var(--sans);color:var(--muted);text-decoration:none;padding:9px 12px;border-radius:999px;white-space:nowrap}
-nav.jump a:hover{color:var(--ink);background:#e2e7f0}
-nav.jump a.on{color:var(--accent-ink);background:var(--ink)}
-nav.jump .brand{color:var(--ink);font-weight:800;padding-left:0;margin-right:4px}
 header.hero{padding:44px 0 34px;border-bottom:1px solid var(--line)}
 .kicker{font:700 12px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:0 0 14px}
 h1{font:700 clamp(32px,8.5vw,52px)/1.05 var(--serif);letter-spacing:-.02em;margin:0 0 18px}
 h1 span{display:block;color:var(--muted);font-style:italic;font-weight:400;font-size:.72em;margin-top:8px}
 .lede{font-size:18.5px;color:#222a38;margin:0 0 22px}
 .lede strong{background:linear-gradient(transparent 60%,var(--hl) 60%)}
-.cta-row{display:flex;flex-wrap:wrap;gap:10px}
-.btn{display:inline-flex;align-items:center;gap:8px;font:700 16px/1 var(--sans);padding:15px 20px;border-radius:12px;text-decoration:none;border:2px solid var(--ink);min-height:48px}
-.btn.primary{background:var(--ink);color:var(--accent-ink)}
-.btn.ghost{color:var(--ink);background:transparent}
-.btn svg{width:18px;height:18px}
 .meta-note{font-size:13.5px;color:var(--muted);margin:16px 0 0}
 section{padding:42px 0 8px}
 h2{font:700 clamp(26px,6.4vw,34px)/1.15 var(--serif);letter-spacing:-.01em;margin:0 0 6px;display:flex;align-items:baseline;gap:12px}
@@ -104,33 +91,18 @@ ul.check span b{display:block}
 }
 @media (min-width:620px){.spec{grid-template-columns:repeat(4,1fr)}}
 footer{padding:44px 0 60px;color:var(--muted);font-size:14px;border-top:1px solid var(--line);margin-top:40px}
-footer a{color:var(--ink)}
 .toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translate(-50%,120%);background:var(--ink);color:#fff;font:600 14px/1 var(--sans);padding:12px 16px;border-radius:999px;opacity:0;transition:transform .2s,opacity .2s;pointer-events:none;z-index:60}
 .toast.show{transform:translate(-50%,0);opacity:1}
 </style>
 </head>
 <body>
 
-<nav class="jump" aria-label="Jump to section">
-  <div class="wrap">
-    <a class="brand" href="#top">Muse V2</a>
-    <a href="#quick-start">Quick Start</a>
-    <a href="#prompts">Prompts</a>
-    <a href="#checklist">Checklist</a>
-    <a href="#fixes">Fixes</a>
-  </div>
-</nav>
-
-<main class="wrap" id="top">
+<main class="wrap">
 
 <header class="hero">
   <p class="kicker">For everyone who commented META</p>
   <h1>Meta Muse Video 2 — Reference-Matching Edit Playbook<span>Edit raw talking-head footage to match a reel you like.</span></h1>
   <p class="lede">I'm Rich. I write software and make short-form videos. This is the exact workflow I use to make Muse Video 2 restyle my raw vertical footage so that it <strong>looks like a reference reel, with my voice untouched</strong>. Every tag, limit, and fix on this page comes from Meta's own prompting guide and docs. Open Muse, attach your clips, and paste a prompt from this page.</p>
-  <div class="cta-row">
-    <a class="btn primary" href="#quick-start">Start the Quick Start</a>
-    <a class="btn ghost" href="#prompts">Jump to prompts</a>
-  </div>
   <p class="meta-note">Sources checked December 2026. Muse Video 2 was announced December 16, 2026, so details can change. If a step fails, check Meta's Muse Video 2 prompting guide for updates.</p>
 </header>
 
@@ -155,7 +127,7 @@ footer a{color:var(--ink)}
     <li><h3>Attach in the right order: raw first, reference second</h3>
       <p>Tags start at 1 in the order you attach each media type, and they are <b>case-sensitive</b>. Attach your raw clip first so it is <code>@Video1</code>. Then attach the reference so it is <code>@Video2</code>. Images and audio have their own numbers: the first image is <code>@Image1</code> and the first audio file is <code>@Audio1</code>.</p></li>
     <li><h3>Paste a prompt, generate, check, repeat per chunk</h3>
-      <p>Use the template below. Keep one prompt for every chunk of the same video, so the look stays the same across cuts. Then stitch with the <a href="#checklist">checklist</a>.</p></li>
+      <p>Use the template below. Keep one prompt for every chunk of the same video, so the look stays the same across cuts. Then stitch with the checklist below.</p></li>
   </ol>
 
   <div class="spec" aria-label="Key limits">
@@ -351,20 +323,6 @@ Keep @Video1's original audio unchanged.</pre></div>
   });
   update();
 
-  var links=document.querySelectorAll('nav.jump a[href^="#"]:not(.brand)');
-  var map={};links.forEach(function(a){map[a.getAttribute('href').slice(1)]=a});
-  if('IntersectionObserver' in window){
-    var io=new IntersectionObserver(function(es){
-      es.forEach(function(e){
-        if(e.isIntersecting){
-          links.forEach(function(a){a.classList.remove('on')});
-          var a=map[e.target.id];
-          if(a){a.classList.add('on');a.scrollIntoView({block:'nearest',inline:'center'})}
-        }
-      });
-    },{rootMargin:'-45% 0px -50% 0px'});
-    Object.keys(map).forEach(function(id){var s=document.getElementById(id);if(s)io.observe(s)});
-  }
 })();
 </script>
 </body>
