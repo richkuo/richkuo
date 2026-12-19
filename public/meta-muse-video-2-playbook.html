@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Meta Muse Video 2 — Reference-Matching Edit Playbook | Rich Kuo</title>
-<meta name="description" content="Edit raw vertical talking-head footage with Meta Muse Video 2: reference-matching prompt template, 4 copy-ready prompts, stitching checklist, quick fixes, and an API quickstart.">
+<meta name="description" content="Edit raw vertical talking-head footage with Meta Muse Video 2: reference-matching prompt template, 4 copy-ready prompts, stitching checklist, and quick fixes.">
 <meta property="og:title" content="Meta Muse Video 2 — Reference-Matching Edit Playbook">
 <meta property="og:description" content="Copy-ready prompts and a 5-minute workflow to edit talking-head reels with Muse Video 2.">
 <meta property="og:type" content="article">
@@ -102,14 +102,7 @@ ul.check span b{display:block}
   .fixes td:first-child::before{content:"Problem: ";color:var(--muted);font-weight:600}
   .fixes td:last-child::before{content:"Fix: ";font-weight:700}
 }
-.grid{display:grid;grid-template-columns:1fr;gap:12px}
-@media (min-width:620px){.grid{grid-template-columns:1fr 1fr}.spec{grid-template-columns:repeat(4,1fr)}}
-.res{display:block;text-decoration:none;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:18px;transition:border-color .15s,transform .15s}
-.res:hover{border-color:var(--ink);transform:translateY(-2px)}
-.res small{font:700 11px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
-.res b{display:block;font:700 18px/1.3 var(--sans);margin:8px 0 4px}
-.res span{display:block;color:var(--muted);font-size:15px;line-height:1.45}
-.res i{display:block;font:13px/1.3 var(--mono);color:#525b6c;margin-top:10px;font-style:normal;word-break:break-all}
+@media (min-width:620px){.spec{grid-template-columns:repeat(4,1fr)}}
 footer{padding:44px 0 60px;color:var(--muted);font-size:14px;border-top:1px solid var(--line);margin-top:40px}
 footer a{color:var(--ink)}
 .toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translate(-50%,120%);background:var(--ink);color:#fff;font:600 14px/1 var(--sans);padding:12px 16px;border-radius:999px;opacity:0;transition:transform .2s,opacity .2s;pointer-events:none;z-index:60}
@@ -125,8 +118,6 @@ footer a{color:var(--ink)}
     <a href="#prompts">Prompts</a>
     <a href="#checklist">Checklist</a>
     <a href="#fixes">Fixes</a>
-    <a href="#api">API</a>
-    <a href="#resources">Resources</a>
   </div>
 </nav>
 
@@ -135,13 +126,12 @@ footer a{color:var(--ink)}
 <header class="hero">
   <p class="kicker">For everyone who commented META</p>
   <h1>Meta Muse Video 2 — Reference-Matching Edit Playbook<span>Edit raw talking-head footage to match a reel you like.</span></h1>
-  <p class="lede">I'm Rich. I write software and make short-form videos. This is the exact workflow I use to make Muse Video 2 restyle my raw vertical footage so that it <strong>looks like a reference reel, with my voice untouched</strong>. Every tag, limit, and fix on this page comes from Meta's own prompting guide and API docs.</p>
+  <p class="lede">I'm Rich. I write software and make short-form videos. This is the exact workflow I use to make Muse Video 2 restyle my raw vertical footage so that it <strong>looks like a reference reel, with my voice untouched</strong>. Every tag, limit, and fix on this page comes from Meta's own prompting guide and docs. Open Muse, attach your clips, and paste a prompt from this page.</p>
   <div class="cta-row">
-    <a class="btn primary" href="https://muse.ai/" target="_blank" rel="noopener">Open Muse
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+    <a class="btn primary" href="#quick-start">Start the Quick Start</a>
     <a class="btn ghost" href="#prompts">Jump to prompts</a>
   </div>
-  <p class="meta-note">Sources checked December 2026. Muse Video 2 was announced December 16, 2026, so the docs can change. If a step fails, check the <a href="#resources">official links</a>.</p>
+  <p class="meta-note">Sources checked December 2026. Muse Video 2 was announced December 16, 2026, so details can change. If a step fails, check Meta's Muse Video 2 prompting guide for updates.</p>
 </header>
 
 <section id="quick-start">
@@ -157,7 +147,7 @@ footer a{color:var(--ink)}
     <li><h3>Export at 9:16, 720 x 1280, 24 fps</h3>
       <ul class="tight">
         <li>Muse Video 2 outputs 720p only. For vertical, that is <code>720x1280</code>.</li>
-        <li>The API rejects input that is not MP4 or MOV, not exactly a supported size, or not exactly 24 fps.</li>
+        <li>Meta's input rules: MP4 or MOV, exactly a supported size, exactly 24 fps.</li>
         <li>Phone clips: apply the rotation to the pixels. Do not send rotation metadata.</li>
         <li>Scale to cover the nearest supported size, then center-crop. Encode once at the final size.</li>
         <li>Audio must start on the first video frame, in stereo.</li>
@@ -231,7 +221,7 @@ The speaker from @Video1 sits at a clean desk in a modern home studio. Soft key 
 Match the lighting mood of @Video2.
 The speaker keeps the same face, wardrobe, and spoken words as @Video1, with natural lip sync.
 Keep @Video1's original audio unchanged.</pre></div>
-    <p style="font-size:15px;color:var(--muted)">No style reference? Delete the "Match the lighting mood of @Video2" line. Never leave a tag for media you did not attach: the API returns a 400 error.</p>
+    <p style="font-size:15px;color:var(--muted)">No style reference? Delete the "Match the lighting mood of @Video2" line. Never leave a tag for media you did not attach: the request fails.</p>
   </article>
 
   <article class="card">
@@ -274,7 +264,7 @@ Keep @Video1's original audio unchanged.</pre></div>
   <ul class="check" id="checks">
     <li><label><input type="checkbox" data-k="c1"><span><b>Same prompt for every chunk</b>Only change bracketed content details. The same style words and the same reference keep the look steady across cuts.</span></label></li>
     <li><label><input type="checkbox" data-k="c2"><span><b>Same reference clip for every chunk</b>Attach the same <code>@Video2</code> in the same order each time.</span></label></li>
-    <li><label><input type="checkbox" data-k="c3"><span><b>Set duration to match the chunk</b>In the API, <code>duration</code> sets output length (whole seconds, 4 to 30, default 10). Match it to <code>@Video1</code> so the lip sync lines up.</span></label></li>
+    <li><label><input type="checkbox" data-k="c3"><span><b>Set duration to match the chunk</b>Output length is set in whole seconds, from 4 to 30 (default 10). Match it to the length of <code>@Video1</code> so the lip sync lines up.</span></label></li>
     <li><label><input type="checkbox" data-k="c4"><span><b>Ask for "one continuous shot, no cuts" on long chunks</b>Meta notes that clips of about 20 seconds or more can add a jump cut.</span></label></li>
     <li><label><input type="checkbox" data-k="c5"><span><b>Remux your original audio on top</b>Meta recommends putting the original audio back in post for the highest fidelity. Use uncompressed WAV (for example 48 kHz, 16- or 24-bit PCM).</span></label></li>
     <li><label><input type="checkbox" data-k="c6"><span><b>Check every cut point side by side</b>Compare the last frame of one chunk with the first frame of the next for brightness and color. Regenerate the chunk that drifts.</span></label></li>
@@ -301,73 +291,16 @@ Keep @Video1's original audio unchanged.</pre></div>
       <tr><td>Burned-in subtitles in the source</td><td>Remove them through the prompt. Do not blur them before upload: "Blur leaves visible patches."</td></tr>
       <tr><td>A jump cut appears in a 20-second-plus clip</td><td>Ask for "one continuous shot, no cuts", or split into ~10-second chunks.</td></tr>
       <tr><td>Your note like "add a title card later" shows up on screen</td><td>Describe only what is seen and heard. Leave production notes out.</td></tr>
-      <tr><td>400 error before the job starts</td><td>A tag names media you did not attach (for example <code>@Video3</code> with two videos), or the input video breaks a size, fps, or rotation rule.</td></tr>
+      <tr><td>The request fails before it starts</td><td>A tag names media you did not attach (for example <code>@Video3</code> with two videos), or the input video breaks a size, fps, or rotation rule.</td></tr>
     </tbody>
   </table>
-</section>
-
-<section id="api">
-  <h2><span class="n">06</span>Bonus: Developer Quickstart</h2>
-  <p class="sub">Run the same edit from a script or an agent. Full reference: <a href="https://dev.meta.ai/docs/muse-video" target="_blank" rel="noopener">dev.meta.ai/docs/muse-video</a>.</p>
-
-  <ul class="tight" style="margin-bottom:14px">
-    <li>Model: <code>muse-video-2.0</code>. Base URL: <code>https://api.meta.ai/v1</code>. Auth: <code>Authorization: Bearer $MODEL_API_KEY</code>.</li>
-    <li><code>POST /v1/videos</code> creates a job. Poll <code>GET /v1/videos/{id}</code> every 10 to 20 s. Download from <code>/content</code>.</li>
-    <li>Status goes <code>queued</code> &rarr; <code>in_progress</code> &rarr; <code>completed</code> or <code>failed</code>. Renders usually take 1 to 4 minutes. <code>progress</code> stays 0 until the end.</li>
-    <li>Send JSON over HTTP. Meta notes that the OpenAI SDK's <code>videos.create</code> sends multipart, which this endpoint rejects.</li>
-  </ul>
-
-  <div class="code"><span class="label">1. Create the edit job</span><button class="copy" type="button">Copy</button><pre class="nowrap">curl https://api.meta.ai/v1/videos \
-  -H "Authorization: Bearer $MODEL_API_KEY" \
-  -H "Content-Type: application/json" \
-  -d '{
-    "model": "muse-video-2.0",
-    "prompt": "Restyle @Video1, do not continue it.\nUse the pacing, camera moves, and color grade of @Video2.\nThe speaker from @Video1 stays the same person, saying the same words, with natural lip sync.\nKeep @Video1'"'"'s original audio unchanged.",
-    "reference_videos": [
-      { "video_url": "https://example.com/raw-chunk-01.mp4" },
-      { "video_url": "https://example.com/reference-reel.mp4" }
-    ],
-    "duration": 10,
-    "ratio": "9:16"
-  }'</pre></div>
-
-  <div class="code"><span class="label">2. Poll until completed</span><button class="copy" type="button">Copy</button><pre class="nowrap">curl https://api.meta.ai/v1/videos/VIDEO_ID \
-  -H "Authorization: Bearer $MODEL_API_KEY"</pre></div>
-
-  <div class="code"><span class="label">3. Download the MP4</span><button class="copy" type="button">Copy</button><pre class="nowrap">curl https://api.meta.ai/v1/videos/VIDEO_ID/content \
-  -H "Authorization: Bearer $MODEL_API_KEY" \
-  -o chunk-01-edited.mp4</pre></div>
-
-  <div class="callout"><b>Using a coding agent?</b>
-  Point it at Meta's official skill guide first, then give it your task:</div>
-  <div class="code"><span class="label">Agent prompt</span><button class="copy" type="button">Copy</button><pre>Read https://dev.meta.ai/docs/skills/muse-video-2-guide.md and https://dev.meta.ai/docs/muse-video. Then split raw.mp4 into ~10-second chunks at 720x1280 and 24 fps, restyle each chunk with Muse Video 2 to match reference.mp4 using the "Restyle @Video1, do not continue it." pattern, join the results, and put the original audio from raw.mp4 back on top.</pre></div>
-
-  <ul class="tight" style="margin-top:14px;font-size:15px;color:var(--muted)">
-    <li><code>reference_videos</code> items take a <code>video_url</code>, <code>file_id</code>, or <code>video_id</code>. Up to 5.</li>
-    <li><code>ratio</code>: <code>16:9</code> (default), <code>9:16</code>, <code>4:3</code>, <code>3:4</code>, <code>1:1</code>, <code>21:9</code>. <code>resolution</code>: <code>720p</code> only.</li>
-    <li>Optional <code>safety_identifier</code>: a hashed, stable end-user ID, up to 64 characters.</li>
-    <li>Failed job with <code>error.retryable: true</code>: send again (this makes a new video). <code>429</code>: back off and retry.</li>
-    <li>Famous people and iconic studio characters are blocked (<code>content_policy_violation</code>).</li>
-    <li>Pricing in Meta's launch post: $0.08 per second of input and output video. Check the pricing page before a large batch.</li>
-  </ul>
-</section>
-
-<section id="resources">
-  <h2><span class="n">07</span>Official Resources</h2>
-  <p class="sub">Go to the source when something changes.</p>
-  <div class="grid">
-    <a class="res" href="https://muse.ai/" target="_blank" rel="noopener"><small>App</small><b>Muse</b><span>Meta's AI agent app. The launch post's "Try it in Muse" link goes here.</span><i>muse.ai</i></a>
-    <a class="res" href="https://research.meta.ai/blog/muse-video2-and-image2" target="_blank" rel="noopener"><small>Announcement</small><b>Introducing Muse Video 2 and Muse Image 2</b><span>Launch post with example prompts, edits, and extensions.</span><i>research.meta.ai/blog</i></a>
-    <a class="res" href="https://dev.meta.ai/docs/muse-video" target="_blank" rel="noopener"><small>API docs</small><b>Video generation with Muse Video 2</b><span>Endpoints, request fields, input rules, errors, and code examples.</span><i>dev.meta.ai/docs/muse-video</i></a>
-    <a class="res" href="https://dev.meta.ai/docs/skills/muse-video-2-guide.md" target="_blank" rel="noopener"><small>Agent skill</small><b>Muse Video 2 prompting guide</b><span>Meta's full prompting guide in Markdown. Give it to your agent.</span><i>dev.meta.ai/docs/skills</i></a>
-  </div>
 </section>
 
 </main>
 
 <footer>
   <div class="wrap">
-    <p>Made by <a href="https://www.richkuo.com/">Rich Kuo</a>. Follow on <a href="https://www.instagram.com/richkuo7/" target="_blank" rel="noopener">Instagram</a> for more AI video and coding workflows.</p>
+    <p>Made by Rich Kuo. Follow @richkuo7 for more AI video and coding workflows.</p>
     <p>Not affiliated with Meta. Muse and Muse Video 2 are Meta products. Limits and behavior are from Meta's docs as of December 2026.</p>
   </div>
 </footer>
