@@ -1,8 +1,11 @@
-/*
- * Asks a visitor what they came for when they open the homepage's Resources link
- * (richkuo.com/#resources), from outside or from the menu. Asks once per browser.
- * Loaded by src/pages/index.astro, whose CSS variables set its colors and fonts.
- */
+---
+// Asks a visitor what they came for when they open the homepage's Resources link
+// (richkuo.com/#resources), from outside or from the menu. Asks once per browser.
+// The homepage's CSS variables set its colors and fonts. The script is inline so that
+// a change reaches every visitor at once, with no older copy left in browser caches.
+---
+
+<script is:inline>
 (function () {
   // Where "Make my own content" leads. Change it here only.
   var SCRIPTS_URL = 'https://www.scenecutai.com/';
@@ -103,3 +106,4 @@
   addEventListener('hashchange', onVisit);
   onVisit();
 })();
+</script>
