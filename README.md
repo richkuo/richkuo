@@ -109,6 +109,8 @@ Sitemap: `/sitemap-index.xml` (via `@astrojs/sitemap`).
 
 `/unblur` opens the Markdown file `public/unblur.md`. The short address and its plain-text display come from [`public/_redirects`](public/_redirects) and [`public/_headers`](public/_headers), which only Cloudflare Pages reads. On another host, set the same two rules there.
 
+On the Resources pages hosted here (`/fableplan`, `/rk-skills`, the Meta Muse playbook), [`public/visitor-choice.js`](public/visitor-choice.js) asks each visitor once whether they want resources or to make their own content. The second choice opens `SCRIPTS_URL`, set at the top of that file. To cover a new page, add `<script is:inline defer src="/visitor-choice.js"></script>` before `</body>` (drop `is:inline` in plain HTML). It can't run on `/unblur`, which is plain text, or on entries that link to GitHub.
+
 ## License
 
 Private personal site repository unless otherwise noted.
