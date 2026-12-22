@@ -1,50 +1,47 @@
 /*
- * Asks a visitor on a Resources page what they came for, once per browser.
- * Load it on a page with: <script is:inline defer src="/visitor-choice.js"></script>
- *
- * It lives in public/ because Resources pages don't share a layout (one is hand-written HTML).
- * Colors, corners and font come from the host page's own CSS variables.
+ * Asks a visitor what they came for when they open the homepage's Resources link
+ * (richkuo.com/#resources), from outside or from the menu. Asks once per browser.
+ * Loaded by src/pages/index.astro, whose CSS variables set its colors and fonts.
  */
 (function () {
   // Where "Make my own content" leads. Change it here only.
   var SCRIPTS_URL = 'https://www.scenecutai.com/';
-  var STORAGE_KEY = 'rk-visitor-choice'; // resources | scripts | dismissed
-  var DELAY_MS = 1200;
+  var STORAGE_KEY = 'rk-resources-choice'; // resources | scripts | dismissed
+  var HASH = '#resources';
+  var DELAY_MS = 1200; // Lets the page finish scrolling to the section first.
 
+  var answered = false; // For browsers that block storage.
   function alreadyAsked() {
+    if (answered) return true;
     try { return !!localStorage.getItem(STORAGE_KEY); } catch (e) { return false; }
   }
   function remember(choice) {
+    answered = true;
     try { localStorage.setItem(STORAGE_KEY, choice); } catch (e) {}
   }
 
-  if (alreadyAsked()) return;
   if (typeof HTMLDialogElement === 'undefined' || !HTMLDialogElement.prototype.showModal) return;
 
   var CSS =
     ':host{display:contents}' +
     '*{box-sizing:border-box}' +
     'dialog{' +
-      '--bg:var(--color-surface,var(--paper,#f5f4ef));' +
-      '--fg:var(--color-ink,var(--ink,#141414));' +
-      '--soft:var(--color-muted,var(--muted,#55534e));' +
-      '--edge:var(--color-border,var(--line,#141414));' +
-      '--round:var(--radius-card,var(--r,0px));' +
+      '--edge:color-mix(in oklab,var(--fg) 30%,transparent);--round:16px;' +
       'width:min(440px,calc(100vw - 32px));max-width:none;max-height:calc(100dvh - 32px);margin:auto;padding:0;overflow:auto;' +
       'background:var(--bg);color:var(--fg);border:1px solid var(--edge);border-radius:var(--round);' +
       'font-family:inherit;font-size:16px;line-height:1.45;text-align:left}' +
     'dialog::backdrop{background:rgba(0,0,0,.55)}' +
     '.body{position:relative;padding:28px 24px 24px}' +
-    'h2{margin:0 48px 18px 0;font-size:24px;line-height:1.2;font-weight:700;letter-spacing:-.01em;outline:none}' +
+    'h2{margin:0 48px 18px 0;font-family:var(--font-wide);font-size:20px;line-height:1.3;font-weight:600;outline:none}' +
     '.choice{display:block;width:100%;margin:12px 0 0;padding:16px 18px;text-align:left;text-decoration:none;cursor:pointer;' +
-      'font:inherit;color:var(--fg);background:transparent;border:1.5px solid var(--fg);border-radius:min(var(--round),14px)}' +
+      'font:inherit;color:var(--fg);background:transparent;border:1.5px solid var(--fg);border-radius:12px}' +
     '.choice b{display:block;font-size:17px;font-weight:700}' +
-    '.choice span{display:block;margin-top:2px;font-size:15px;color:var(--soft)}' +
+    '.choice span{display:block;margin-top:2px;font-size:15px;color:var(--muted)}' +
     '.choice.main{background:var(--fg);color:var(--bg)}' +
     '.choice.main span{color:inherit}' +
     '.close{position:absolute;top:16px;right:14px;width:44px;height:44px;display:grid;place-items:center;cursor:pointer;' +
-      'color:inherit;background:transparent;border:0;border-radius:min(var(--round),14px)}' +
-    '.choice:focus-visible,.close:focus-visible{outline:3px solid var(--accent,currentColor);outline-offset:2px}' +
+      'color:inherit;background:transparent;border:0;border-radius:12px}' +
+    '.choice:focus-visible,.close:focus-visible{outline:3px solid var(--accent);outline-offset:2px}' +
     '@media (hover:hover){.choice:hover{text-decoration:underline;text-underline-offset:3px}}' +
     '@media (max-width:560px){' +
       'dialog{width:100%;margin:auto 0 0;border-width:1px 0 0;border-radius:var(--round) var(--round) 0 0}' +
@@ -66,11 +63,14 @@
       '</a>' +
     '</div></dialog>';
 
+  var timer = 0;
   function ask() {
-    // Another tab may have asked while this one was waiting.
-    if (alreadyAsked()) return;
+    timer = 0;
+    // The visitor may have moved on, or answered in another tab, during the wait.
+    if (location.hash !== HASH || alreadyAsked()) return;
 
     var host = document.createElement('div');
+    host.setAttribute('data-visitor-choice', '');
     var root = host.attachShadow({ mode: 'open' });
     root.innerHTML = '<style>' + CSS + '</style>' + HTML;
     document.body.appendChild(host);
@@ -95,5 +95,11 @@
     root.querySelector('h2').focus();
   }
 
-  setTimeout(ask, DELAY_MS);
+  function onVisit() {
+    if (location.hash === HASH && !timer && !document.querySelector('[data-visitor-choice]') && !alreadyAsked()) {
+      timer = setTimeout(ask, DELAY_MS);
+    }
+  }
+  addEventListener('hashchange', onVisit);
+  onVisit();
 })();
