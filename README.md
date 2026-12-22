@@ -109,7 +109,7 @@ Sitemap: `/sitemap-index.xml` (via `@astrojs/sitemap`).
 
 `/unblur` opens the Markdown file `public/unblur.md`. The short address and its plain-text display come from [`public/_redirects`](public/_redirects) and [`public/_headers`](public/_headers), which only Cloudflare Pages reads. On another host, set the same two rules there.
 
-When a visitor opens the homepage's Resources link (`/#resources`), from outside or from the menu, [`public/visitor-choice.js`](public/visitor-choice.js) asks once whether they want resources or to make their own content. The second choice opens `SCRIPTS_URL`, set at the top of that file.
+When a visitor opens the homepage's Resources link (`/#resources`), from outside or from the menu, [`src/components/VisitorChoice.astro`](src/components/VisitorChoice.astro) asks once whether they want resources or to make their own content. The second choice opens `SCRIPTS_URL`, set at the top of that file.
 
 ## License
 
