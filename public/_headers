@@ -1,0 +1,7 @@
+# Cloudflare Pages: serve the skill as plain text so browsers show it instead of downloading it.
+/unblur
+  Content-Type: text/plain; charset=utf-8
+/unblur/
+  Content-Type: text/plain; charset=utf-8
+/unblur.md
+  Content-Type: text/plain; charset=utf-8

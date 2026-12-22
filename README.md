@@ -107,6 +107,8 @@ Build output is static HTML in `dist/`. Deploy to any static host (Vercel, Netli
 
 Sitemap: `/sitemap-index.xml` (via `@astrojs/sitemap`).
 
+`/unblur` opens the Markdown file `public/unblur.md`. The short address and its plain-text display come from [`public/_redirects`](public/_redirects) and [`public/_headers`](public/_headers), which only Cloudflare Pages reads. On another host, set the same two rules there.
+
 ## License
 
 Private personal site repository unless otherwise noted.

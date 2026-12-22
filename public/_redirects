@@ -1,0 +1,3 @@
+# Cloudflare Pages: /unblur serves the skill's Markdown file at the short address.
+/unblur /unblur.md 200
+/unblur/ /unblur.md 200
