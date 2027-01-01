@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gotham Playbook: 8 Prompts for a Better Batman-Style Game | Rich Kuo</title>
+<meta name="description" content="Eight copy-ready prompts that improve a Batman-style 3D browser game, and the steps I used to record the Gotham reel.">
+<meta property="og:title" content="Gotham Playbook: 8 Prompts for a Better Batman-Style Game">
+<meta property="og:description" content="Eight copy-ready game prompts, and how I recorded the reel in about 70 seconds.">
+<meta property="og:type" content="article">
+<meta name="theme-color" content="#eef1f5">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+:root{
+  --bg:#eef1f5;--paper:#ffffff;--ink:#0f1420;--muted:#4b5363;--line:#d9dee7;
+  --accent:#0a5cff;--accent-ink:#fff;--hl:#ffe680;--code-bg:#111725;--code-ink:#eef1f7;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  --r:14px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+code{font-family:var(--mono);font-size:.88em;background:#e2e7f0;padding:.1em .35em;border-radius:5px;word-break:break-word}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px}
+header.hero{padding:44px 0 34px;border-bottom:1px solid var(--line)}
+.kicker{font:700 12px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:0 0 14px}
+h1{font:700 clamp(32px,8.5vw,52px)/1.05 var(--serif);letter-spacing:-.02em;margin:0 0 18px}
+h1 span{display:block;color:var(--muted);font-style:italic;font-weight:400;font-size:.72em;margin-top:8px}
+.lede{font-size:18.5px;color:#222a38;margin:0 0 22px}
+.lede strong{background:linear-gradient(transparent 60%,var(--hl) 60%)}
+.meta-note{font-size:13.5px;color:var(--muted);margin:16px 0 0}
+section{padding:42px 0 8px}
+h2{font:700 clamp(26px,6.4vw,34px)/1.15 var(--serif);letter-spacing:-.01em;margin:0 0 6px;display:flex;align-items:baseline;gap:12px}
+h2 .n{font:700 13px/1 var(--mono);color:var(--accent);border:1.5px solid var(--accent);border-radius:6px;padding:4px 6px;transform:translateY(-4px)}
+.sub{color:var(--muted);margin:0 0 22px}
+h3{font:700 19px/1.3 var(--sans);margin:0 0 6px}
+ol.steps{list-style:none;counter-reset:s;padding:0;margin:0}
+ol.steps>li{counter-increment:s;position:relative;padding:0 0 20px 50px;margin:0}
+ol.steps>li::before{content:counter(s);position:absolute;left:0;top:-2px;width:34px;height:34px;border-radius:50%;background:var(--ink);color:#fff;font:700 15px/34px var(--sans);text-align:center}
+ol.steps>li::after{content:"";position:absolute;left:16.5px;top:36px;bottom:4px;width:1.5px;background:var(--line)}
+ol.steps>li:last-child::after{display:none}
+ol.steps p{margin:4px 0 0}
+ul.tight{margin:8px 0 0;padding-left:20px}
+ul.tight li{margin:4px 0}
+.spec{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:24px 0 8px}
+.spec div{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.spec b{display:block;font:700 20px/1.2 var(--sans)}
+.spec small{color:var(--muted);font-size:13px;line-height:1.35;display:block;margin-top:3px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:20px;margin:0 0 16px;box-shadow:0 1px 0 rgba(0,0,0,.03)}
+.card .tag{display:inline-block;font:700 11px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.card p{margin:6px 0 12px}
+.callout{border:1.5px solid #b9cdfc;background:#eaf0ff;padding:14px 16px;border-radius:12px;margin:18px 0;font-size:16px}
+.callout b{display:block;margin-bottom:2px}
+.code{position:relative;margin:12px 0 4px;background:var(--code-bg);color:var(--code-ink);border-radius:12px}
+.code pre{margin:0;background:var(--code-bg);color:var(--code-ink);border-radius:12px;padding:46px 16px 16px;overflow-x:auto;font:14px/1.6 var(--mono);white-space:pre-wrap;word-break:break-word;tab-size:2}
+.code .label{position:absolute;top:12px;left:16px;font:700 11px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:#b7c0d2}
+.copy{position:absolute;top:8px;right:8px;font:700 13px/1 var(--sans);color:var(--code-bg);background:var(--code-ink);border:0;border-radius:8px;padding:9px 12px;min-height:34px;cursor:pointer}
+.copy:active{transform:scale(.97)}
+.copy.done{background:#7ee2a0}
+@media (min-width:620px){.spec{grid-template-columns:repeat(4,1fr)}}
+footer{padding:44px 0 60px;color:var(--muted);font-size:14px;border-top:1px solid var(--line);margin-top:40px}
+.toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translate(-50%,120%);background:var(--ink);color:#fff;font:600 14px/1 var(--sans);padding:12px 16px;border-radius:999px;opacity:0;transition:transform .2s,opacity .2s;pointer-events:none;z-index:60}
+.toast.show{transform:translate(-50%,0);opacity:1}
+a{color:var(--accent);text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.button{display:inline-block;background:var(--accent);color:var(--accent-ink);font:700 16px/1.2 var(--sans);text-decoration:none;border-radius:10px;padding:14px 18px;margin:6px 0 0}
+ol.lines{margin:0;padding:0 0 0 30px}
+ol.lines li{padding:7px 0 7px 4px}
+ol.lines li::marker{font:700 14px/1 var(--mono);color:var(--accent)}
+</style>
+</head>
+<body>
+
+<main class="wrap">
+
+<header class="hero">
+  <p class="kicker">For everyone who commented GOTHAM</p>
+  <h1>Gotham Playbook<span>8 prompts for a better Batman-style game, and how I made the video.</span></h1>
+  <p class="lede">I'm Rich. You asked how I made the Gotham reel. This page has <strong>all 8 prompts to copy</strong> and the steps I used to record the video, so you can make one too.</p>
+</header>
+
+<section id="prompts">
+  <h2><span class="n">01</span>The 8 prompts</h2>
+  <p class="sub">Paste them into your AI coding tool, one at a time.</p>
+
+  <div class="callout"><b>Name the technique</b>
+  "Make it realistic" leaves the AI to guess what you want. The name of a technique tells it what to build. Each prompt below names one technique and describes the result.</div>
+
+  <p>Start with a 3D browser game scene that already runs. Paste one prompt, check the result, then go to the next one. Change any detail to fit your game.</p>
+
+  <article class="card">
+    <span class="tag">Prompt 1 of 8</span>
+    <h3>Cloth simulation</h3>
+    <p>Makes the cape catch the wind and ripple behind you.</p>
+    <div class="code"><span class="label">Prompt</span><button class="copy" type="button" aria-label="Copy the cloth simulation prompt">Copy</button><pre>Add cloth simulation to the hero's cape in this Batman-style 3D browser game.
+Build the cape as a grid of points joined by distance constraints, and pin the top edge to the shoulders.
+Each step, apply gravity, gusting wind, and drag from the hero's movement, so the cape streams back in a run or a dive.
+Collide the cape with simple capsules around the body so it stays outside the legs and back.
+Use a fixed time step, draw both sides of the cloth, and update the normals each frame.
+Add settings for wind strength and stiffness.</pre></div>
+  </article>
+
+  <article class="card">
+    <span class="tag">Prompt 2 of 8</span>
+    <h3>Procedural geometry</h3>
+    <p>Adds ledges, windows, and spires to the plain block buildings.</p>
+    <div class="code"><span class="label">Prompt</span><button class="copy" type="button" aria-label="Copy the procedural geometry prompt">Copy</button><pre>Replace the plain box buildings in this Batman-style 3D browser game with procedural geometry.
+Write a building generator that takes a seed, width, depth, and height.
+Give each tower stepped setbacks, stone ledges between floors, recessed windows in a regular grid, and a gothic spire or water tower on the roof.
+The same seed must always make the same building, and neighboring buildings must look different.
+Use instancing for repeated parts and merge the static parts to keep draw calls low.
+Keep simple box colliders so movement and landing still work.</pre></div>
+  </article>
+
+  <article class="card">
+    <span class="tag">Prompt 3 of 8</span>
+    <h3>Rigged character model</h3>
+    <p>Swaps the placeholder for a full character, right down to the armor plates.</p>
+    <div class="code"><span class="label">Prompt</span><button class="copy" type="button" aria-label="Copy the rigged character model prompt">Copy</button><pre>Replace the placeholder player in this Batman-style 3D browser game with a rigged character model.
+Load a humanoid glTF file with a skeleton and skinned mesh. Use an original caped hero design with separate armor plates on the chest, shoulders, forearms, and shins.
+Play idle, run, jump, glide, and land animations, and blend between them from the player's speed and state.
+Match the model's scale, feet position, and facing direction to the current player collider.
+Attach the cape to the shoulder or upper spine bones.
+If the project has no model file, tell me which file to add and where to put it.</pre></div>
+  </article>
+
+  <article class="card">
+    <span class="tag">Prompt 4 of 8</span>
+    <h3>PBR materials</h3>
+    <p>Make the armor shine while the cape stays matte.</p>
+    <div class="code"><span class="label">Prompt</span><button class="copy" type="button" aria-label="Copy the pbr materials prompt">Copy</button><pre>Set up PBR (physically based rendering) materials for the hero in this Batman-style 3D browser game.
+Armor plates: dark metal with high metalness, low to medium roughness, and a normal map for scratches and panel edges.
+Cape: dark fabric with zero metalness, high roughness, and a subtle weave normal map.
+Suit: dark rubber or fabric with zero metalness and medium to high roughness.
+Add a night city environment map so the metal has something to reflect, and use correct color spaces and tone mapping.
+Show the hero under one cool key light so I can compare the surfaces.</pre></div>
+  </article>
+
+  <article class="card">
+    <span class="tag">Prompt 5 of 8</span>
+    <h3>Emissive maps</h3>
+    <p>Light up Gotham's windows and signs.</p>
+    <div class="code"><span class="label">Prompt</span><button class="copy" type="button" aria-label="Copy the emissive maps prompt">Copy</button><pre>Add emissive maps to the buildings and signs in this Batman-style 3D browser game set in a Gotham-like city at night.
+Make a window mask texture where lit windows are bright and walls are black, and use it as the emissive map.
+Light a random part of the windows on each building from its seed. Mix warm yellow with a few cool white windows.
+Give street signs their own emissive color and a higher intensity.
+Add a light bloom pass with a threshold, so only the bright windows and signs glow.
+Keep walls dark, and add a few real lights near the largest signs to light the street.</pre></div>
+  </article>
+
+  <article class="card">
+    <span class="tag">Prompt 6 of 8</span>
+    <h3>Volumetric fog</h3>
+    <p>Reveals the searchlight beams.</p>
+    <div class="code"><span class="label">Prompt</span><button class="copy" type="button" aria-label="Copy the volumetric fog prompt">Copy</button><pre>Add volumetric fog to the night city in this Batman-style 3D browser game so the searchlight beams are visible.
+Ray march the fog in a post-processing pass that reads the depth buffer, so buildings hide the fog behind them.
+Make the fog thicker near the street and thinner near the rooftops, with slow moving noise.
+Add two rooftop searchlights that sweep the sky, and scatter their light in the fog as soft cones.
+Render the fog at half resolution, add dithering to hide banding, and blend it back cleanly at building edges.
+Add a quality setting that lowers the step total on slower devices.</pre></div>
+  </article>
+
+  <article class="card">
+    <span class="tag">Prompt 7 of 8</span>
+    <h3>Rain particles</h3>
+    <p>Streak past you as you dive.</p>
+    <div class="code"><span class="label">Prompt</span><button class="copy" type="button" aria-label="Copy the rain particles prompt">Copy</button><pre>Add rain particles to this Batman-style 3D browser game.
+Draw thin, semi-transparent streaks with GPU instancing inside a box that follows the camera, and wrap each drop to the other side when it leaves the box.
+Point and stretch each streak along the rain velocity minus the camera velocity, so the rain rushes past when the hero dives.
+Vary the length, speed, and opacity of the drops, and fade the ones very close to the camera.
+Add small splashes on rooftops and streets near the player.
+Add a rain intensity setting, and lower the particle total on mobile.</pre></div>
+  </article>
+
+  <article class="card">
+    <span class="tag">Prompt 8 of 8</span>
+    <h3>Planar reflections</h3>
+    <p>Put the city lights in every puddle.</p>
+    <div class="code"><span class="label">Prompt</span><button class="copy" type="button" aria-label="Copy the planar reflections prompt">Copy</button><pre>Add planar reflections to the street puddles in this Batman-style 3D browser game.
+Keep all puddles on one flat street height. Mirror the camera across that plane and render the city to a texture, with a clipping plane that removes everything below the street.
+Use that texture in the puddle material through a puddle mask, so only wet areas reflect.
+Make the reflection stronger at low viewing angles, and bend it with a moving ripple normal map.
+Hide the puddles during the reflection pass to prevent a feedback loop.
+Render the reflection at half resolution, and skip it when no puddle is in view.</pre></div>
+  </article>
+</section>
+
+<section id="video">
+  <h2><span class="n">02</span>How I made the video</h2>
+  <p class="sub">Recorded in about 70 seconds, with no editing.</p>
+
+  <p>I used the SceneCut AI app with a ready template. The finished video is 31 seconds long, in 9:16. The game is on top, and I speak in the lower strip.</p>
+
+  <ol class="steps">
+    <li><h3>Set up the phone</h3>
+      <p>Put it on a tripod at eye level, at arm's length. Keep it in the same place for all 12 takes.</p></li>
+    <li><h3>Set the light and the background</h3>
+      <p>Use a dim room with one cool, soft light from the left. Use a dark, plain wall behind you. This matches the night scenes in the top panel.</p></li>
+    <li><h3>Frame your head and shoulders</h3>
+      <p>Keep them in the center of the lower strip.</p></li>
+    <li><h3>Record 12 short takes</h3>
+      <p>The app shows each line. Read it, record it, and go to the next one.</p></li>
+    <li><h3>Let the template finish it</h3>
+      <p>The template adds the split screen, the captions, and the sound effects.</p></li>
+  </ol>
+
+  <div class="card">
+    <h3>The 12 lines</h3>
+    <p>One take for each line.</p>
+    <ol class="lines">
+    <li>You asked AI for a Batman game, but got this?</li>
+    <li>Don't type, make it realistic.</li>
+    <li>Use these eight prompts instead.</li>
+    <li>Cloth simulation makes the cape catch the wind and ripple behind you.</li>
+    <li>Procedural geometry adds ledges, windows, and spires to those blocks.</li>
+    <li>Swap the placeholder for a rigged character model, right down to the armor plates.</li>
+    <li>PBR materials make the armor shine while the cape stays matte.</li>
+    <li>Emissive maps light up Gotham's windows and signs.</li>
+    <li>Volumetric fog reveals the searchlight beams.</li>
+    <li>Rain particles streak past you as you dive.</li>
+    <li>And planar reflections put those city lights in every puddle.</li>
+    <li>Comment Gotham and I'll send you all 8!</li>
+    </ol>
+  </div>
+
+  <div class="callout"><b>Make your own</b>
+  <p style="margin:0 0 10px">This is the app I used to record the reel.</p>
+  <a class="button" href="https://www.scenecutai.com">Open SceneCut AI</a></div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><a href="https://www.richkuo.com/#resources">See all resources on richkuo.com</a></p>
+    <p>Made by Rich Kuo, who also makes SceneCut AI. For more AI video and coding workflows, follow @richkuo7 on Instagram, @rich_kuo1 on TikTok, and @richkuo7 on YouTube.</p>
+    <p>Not affiliated with the owners of Batman.</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite">Copied!</div>
+
+<script>
+(function(){
+  var toast=document.getElementById('toast'),tt;
+  function flash(btn){
+    btn.textContent='Copied!';btn.classList.add('done');
+    toast.classList.add('show');clearTimeout(tt);
+    tt=setTimeout(function(){toast.classList.remove('show')},1400);
+    setTimeout(function(){btn.textContent='Copy';btn.classList.remove('done')},1600);
+  }
+  function fallback(text){
+    var ta=document.createElement('textarea');
+    ta.value=text;ta.setAttribute('readonly','');
+    ta.style.position='fixed';ta.style.top='-1000px';ta.style.opacity='0';
+    document.body.appendChild(ta);ta.select();ta.setSelectionRange(0,text.length);
+    var ok=false;try{ok=document.execCommand('copy')}catch(e){}
+    document.body.removeChild(ta);return ok;
+  }
+  document.querySelectorAll('.copy').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var text=btn.parentNode.querySelector('pre').innerText.replace(/\u00a0/g,' ');
+      if(navigator.clipboard&&window.isSecureContext){
+        navigator.clipboard.writeText(text).then(function(){flash(btn)},function(){if(fallback(text))flash(btn)});
+      }else if(fallback(text)){flash(btn)}
+    });
+  });
+})();
+</script>
+</body>
+</html>
