@@ -94,6 +94,7 @@ export const videos: Card[] = [
 	{ title: 'Ai Trading with Go-Trader on Hyperliquid Part 2: Hermes/OpenClaw Bots Running 24/7', icon: 'youtube', link: 'https://www.youtube.com/watch?v=n6OPc8j1GoQ', vid: 'n6OPc8j1GoQ', desc: 'YouTube video walkthrough of running Hermes and OpenClaw trading bots 24/7 with Go-Trader on Hyperliquid.' },
 ];
 export const resources: Card[] = [
+	{ title: 'find-skills', icon: 'skills', link: 'https://www.skills.sh/vercel-labs/skills/find-skills', badge: 'NEW', desc: 'For everyone who commented SKILL: the free skill by Vercel that finds other skills for you. Tell it what you are working on, and it searches the skills.sh directory and installs the skills that fit.' },
 	{ title: 'Gotham Playbook', icon: 'video', href: '/gotham-playbook.html', badge: 'NEW', desc: 'For everyone who commented GOTHAM: 8 copy-ready prompts that improve a Batman-style 3D browser game, and how I recorded the reel in about 70 seconds with no editing.' },
 	{ title: 'Meta Muse Video 2 Edit Playbook', icon: 'video', href: '/meta-muse-video-2-playbook.html', badge: 'NEW', desc: 'Reference-matching prompts for Meta Muse Video 2: restyle raw talking-head footage to match a viral reel while your audio stays unchanged. Includes a stitching checklist, quick fixes, and an API quickstart.' },
 	{ title: '/unblur', icon: 'search', href: '/unblur', desc: 'An agent skill that sharpens blurry photos: it compares settings side by side, then reverses soft, out-of-focus or motion blur with a small Python script. No AI model, no invented detail, original untouched.' },
